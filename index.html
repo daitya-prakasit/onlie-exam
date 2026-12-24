@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Exam Paper - CG CTT</title>
+  <title>Online Exam Paper - CG TET Practice</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <div id="loginScreen" class="screen active">
     <div class="card">
       <h1>📝 Online Exam Paper</h1>
-      <p class="subtitle">CG CTT Exam Practice</p>
+      <p class="subtitle">CG TET Paper 1 Practice</p>
       <input type="text" id="studentName" placeholder="Apna naam likhein">
       <button onclick="startExam()">Exam Shuru Karein</button>
     </div>
@@ -22,13 +22,14 @@
   <div id="examScreen" class="screen">
     <div class="exam-header">
       <span id="studentDisplay"></span>
-      <span id="timer">⏱ 30:00</span>
+      <span id="timer">⏱ 150:00</span>
     </div>
     <div class="progress-bar"><div id="progress"></div></div>
     <div id="questionArea" class="question-area"></div>
     <div class="nav-buttons">
-      <button id="prevBtn" onclick="prevQuestion()">⬅ Pehla</button>
-      <button id="nextBtn" onclick="nextQuestion()">Agla ➡</button>
+      <button id="prevBtn" onclick="prevQuestion()">⬅ Previous</button>
+      <button id="saveBtn" onclick="saveAnswer()">💾 Save</button>
+      <button id="nextBtn" onclick="nextQuestion()">Next ➡</button>
       <button id="submitBtn" onclick="submitExam()">Submit ✅</button>
     </div>
   </div>
