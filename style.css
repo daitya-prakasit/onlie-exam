@@ -14,7 +14,7 @@ body {
   padding: 15px;
 }
 
-.screen { display: none; width: 100%; max-width: 700px; }
+.screen { display: none; width: 100%; max-width: 760px; }
 .screen.active { display: block; }
 
 .card {
@@ -43,13 +43,14 @@ button {
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: #fff;
   border: none;
-  padding: 14px 30px;
+  padding: 14px 22px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   transition: 0.3s;
 }
 button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 
 /* Exam Screen */
 .exam-header {
@@ -84,7 +85,7 @@ button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,
   padding: 25px;
   border-radius: 15px;
   margin-bottom: 15px;
-  min-height: 250px;
+  min-height: 260px;
 }
 
 .question-text {
@@ -92,6 +93,7 @@ button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,
   font-weight: 600;
   color: #333;
   margin-bottom: 20px;
+  line-height: 1.5;
 }
 
 .option {
@@ -115,7 +117,9 @@ button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,
   display: flex;
   gap: 10px;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
+.nav-buttons button { flex: 1; min-width: 120px; }
 
 /* Result */
 .score-circle {
