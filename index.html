@@ -3,48 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Exam Paper - CG TET Practice</title>
+  <title>CG TET CBT Exam - Online Practice</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- Login Screen -->
   <div id="loginScreen" class="screen active">
-    <div class="card">
-      <h1>📝 Online Exam Paper</h1>
-      <p class="subtitle">CG TET Paper 1 Practice</p>
-      <input type="text" id="studentName" placeholder="Apna naam likhein">
-      <button onclick="startExam()">Exam Shuru Karein</button>
+    <div class="login-box">
+      <h1>CG TET</h1>
+      <p>Computer Based Test (CBT) Practice</p>
+      <input type="text" id="studentName" placeholder="Candidate Name / Roll Number">
+      <button onclick="startExam()">Start Exam</button>
     </div>
   </div>
 
   <!-- Exam Screen -->
   <div id="examScreen" class="screen">
-    <div class="exam-header">
-      <span id="studentDisplay"></span>
-      <span id="timer">⏱ 150:00</span>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="exam-title">CG TET Paper 1</span>
+        <span id="studentDisplay"></span>
+      </div>
+      <div class="top-right">
+        <span id="timer">150:00</span>
+      </div>
     </div>
-    <div class="progress-bar"><div id="progress"></div></div>
-    <div id="questionArea" class="question-area"></div>
-    <div class="nav-buttons">
-      <button id="prevBtn" onclick="prevQuestion()">⬅ Previous</button>
-      <button id="saveBtn" onclick="saveAnswer()">💾 Save</button>
-      <button id="nextBtn" onclick="nextQuestion()">Next ➡</button>
-      <button id="submitBtn" onclick="submitExam()">Submit ✅</button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Question Area -->
+      <div class="question-panel">
+        <div class="question-header">
+          <span id="questionNumber">Question 1</span>
+          <span id="questionStatus"></span>
+        </div>
+        <div id="questionArea" class="question-area"></div>
+      </div>
+
+      <!-- Right Sidebar: Palette -->
+      <div class="palette-panel">
+        <div class="palette-title">Question Palette</div>
+        <div id="palette" class="palette-grid"></div>
+        <div class="legend">
+          <div><span class="dot answered"></span> Answered</div>
+          <div><span class="dot not-answered"></span> Not Answered</div>
+          <div><span class="dot marked"></span> Marked</div>
+          <div><span class="dot not-visited"></span> Not Visited</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="bottom-bar">
+      <button class="btn-prev" onclick="prevQuestion()">‹ Previous</button>
+      <button class="btn-clear" onclick="clearResponse()">Clear Response</button>
+      <button class="btn-mark" onclick="markForReview()">Mark for Review</button>
+      <button class="btn-save" onclick="saveAndNext()">Save & Next ›</button>
+      <button class="btn-submit" onclick="submitExam()">Submit</button>
     </div>
   </div>
 
   <!-- Result Screen -->
   <div id="resultScreen" class="screen">
-    <div class="card">
-      <h1>🎯 Result</h1>
+    <div class="result-box">
+      <h1>Exam Completed</h1>
       <p id="resultName"></p>
-      <div class="score-circle">
+      <div class="score-display">
         <span id="scoreText">0/0</span>
       </div>
       <p id="percentage"></p>
       <p id="statusMsg"></p>
-      <button onclick="location.reload()">🔄 Dubara Karein</button>
+      <button onclick="location.reload()">Restart</button>
     </div>
   </div>
 
