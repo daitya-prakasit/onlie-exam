@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Exam Paper - CG CTT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="screen active">
+    <div class="card">
+      <h1>📝 Online Exam Paper</h1>
+      <p class="subtitle">CG CTT Exam Practice</p>
+      <input type="text" id="studentName" placeholder="Apna naam likhein">
+      <button onclick="startExam()">Exam Shuru Karein</button>
+    </div>
+  </div>
+
+  <!-- Exam Screen -->
+  <div id="examScreen" class="screen">
+    <div class="exam-header">
+      <span id="studentDisplay"></span>
+      <span id="timer">⏱ 30:00</span>
+    </div>
+    <div class="progress-bar"><div id="progress"></div></div>
+    <div id="questionArea" class="question-area"></div>
+    <div class="nav-buttons">
+      <button id="prevBtn" onclick="prevQuestion()">⬅ Pehla</button>
+      <button id="nextBtn" onclick="nextQuestion()">Agla ➡</button>
+      <button id="submitBtn" onclick="submitExam()">Submit ✅</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="resultScreen" class="screen">
+    <div class="card">
+      <h1>🎯 Result</h1>
+      <p id="resultName"></p>
+      <div class="score-circle">
+        <span id="scoreText">0/0</span>
+      </div>
+      <p id="percentage"></p>
+      <p id="statusMsg"></p>
+      <button onclick="location.reload()">🔄 Dubara Karein</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
