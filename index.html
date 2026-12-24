@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CG TET CBT Exam - Online Practice</title>
+  <title>CG TET CBT परीक्षा - Online Practice</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,10 +11,20 @@
   <!-- Login Screen -->
   <div id="loginScreen" class="screen active">
     <div class="login-box">
+      <div class="logo-circle">CG</div>
       <h1>CG TET</h1>
-      <p>Computer Based Test (CBT) Practice</p>
-      <input type="text" id="studentName" placeholder="Candidate Name / Roll Number">
-      <button onclick="startExam()">Start Exam</button>
+      <p class="login-sub">कंप्यूटर आधारित परीक्षा (CBT) अभ्यास</p>
+
+      <div class="photo-upload">
+        <div class="photo-preview" id="photoPreview">
+          <span>📷</span>
+        </div>
+        <label for="photoInput" class="photo-label">प्रोफ़ाइल फ़ोटो चुनें</label>
+        <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+      </div>
+
+      <input type="text" id="studentName" placeholder="अभ्यर्थी का नाम / रोल नंबर">
+      <button onclick="startExam()">परीक्षा शुरू करें</button>
     </div>
   </div>
 
@@ -23,10 +33,14 @@
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="top-left">
-        <span class="exam-title">CG TET Paper 1</span>
-        <span id="studentDisplay"></span>
+        <img id="topPhoto" class="top-photo" src="" alt="" style="display:none;">
+        <div class="top-info">
+          <span class="exam-title">CG TET पेपर 1</span>
+          <span id="studentDisplay"></span>
+        </div>
       </div>
       <div class="top-right">
+        <span class="timer-label">शेष समय</span>
         <span id="timer">150:00</span>
       </div>
     </div>
@@ -36,7 +50,7 @@
       <!-- Question Area -->
       <div class="question-panel">
         <div class="question-header">
-          <span id="questionNumber">Question 1</span>
+          <span id="questionNumber">प्रश्न 1</span>
           <span id="questionStatus"></span>
         </div>
         <div id="questionArea" class="question-area"></div>
@@ -44,38 +58,38 @@
 
       <!-- Right Sidebar: Palette -->
       <div class="palette-panel">
-        <div class="palette-title">Question Palette</div>
+        <div class="palette-title">प्रश्न पैलेट</div>
         <div id="palette" class="palette-grid"></div>
         <div class="legend">
-          <div><span class="dot answered"></span> Answered</div>
-          <div><span class="dot not-answered"></span> Not Answered</div>
-          <div><span class="dot marked"></span> Marked</div>
-          <div><span class="dot not-visited"></span> Not Visited</div>
+          <div><span class="dot answered"></span> उत्तर दिया</div>
+          <div><span class="dot not-answered"></span> उत्तर नहीं दिया</div>
+          <div><span class="dot marked"></span> समीक्षा हेतु चिह्नित</div>
+          <div><span class="dot not-visited"></span> नहीं देखा</div>
         </div>
       </div>
     </div>
 
     <!-- Bottom Buttons -->
     <div class="bottom-bar">
-      <button class="btn-prev" onclick="prevQuestion()">‹ Previous</button>
-      <button class="btn-clear" onclick="clearResponse()">Clear Response</button>
-      <button class="btn-mark" onclick="markForReview()">Mark for Review</button>
-      <button class="btn-save" onclick="saveAndNext()">Save & Next ›</button>
-      <button class="btn-submit" onclick="submitExam()">Submit</button>
+      <button class="btn-prev" onclick="prevQuestion()">‹ पिछला</button>
+      <button class="btn-clear" onclick="clearResponse()">उत्तर हटाएं</button>
+      <button class="btn-mark" onclick="markForReview()">समीक्षा हेतु चिह्नित</button>
+      <button class="btn-save" onclick="saveAndNext()">सहेजें और अगला ›</button>
+      <button class="btn-submit" onclick="submitExam()">समर्पित करें</button>
     </div>
   </div>
 
   <!-- Result Screen -->
   <div id="resultScreen" class="screen">
     <div class="result-box">
-      <h1>Exam Completed</h1>
+      <h1>परीक्षा समाप्त</h1>
       <p id="resultName"></p>
       <div class="score-display">
         <span id="scoreText">0/0</span>
       </div>
       <p id="percentage"></p>
       <p id="statusMsg"></p>
-      <button onclick="location.reload()">Restart</button>
+      <button onclick="location.reload()">पुनः आरंभ करें</button>
     </div>
   </div>
 
