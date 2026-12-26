@@ -1,528 +1,118 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
-}
-body {
-  background: #e8ecf1;
-  min-height: 100vh;
-}
-.screen { display: none; width: 100%; height: 100vh; }
-.screen.active { display: flex; flex-direction: column; }
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG TET CBT परीक्षा - Online Practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-/* ===== Login ===== */
-#loginScreen {
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #0f2b46, #1e5a8a);
-}
-.login-box {
-  background: #fff;
-  padding: 35px 35px 30px;
-  border-radius: 14px;
-  width: 400px;
-  max-width: 92%;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-}
-.logo-circle {
-  width: 70px; height: 70px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1e5a8a, #0f2b46);
-  color: #fff;
-  font-size: 26px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-  box-shadow: 0 6px 18px rgba(30,90,138,0.4);
-}
-.login-box h1 { color: #0f2b46; font-size: 30px; letter-spacing: 1px; }
-.login-sub { color: #666; margin-bottom: 20px; font-size: 14px; }
-.photo-upload {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.photo-preview {
-  width: 90px; height: 90px;
-  border-radius: 50%;
-  background: #f0f2f5;
-  border: 2px dashed #1e5a8a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  color: #1e5a8a;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
-.photo-label {
-  font-size: 13px;
-  color: #1e5a8a;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-}
-#photoInput { display: none; }
-.login-box input[type="text"] {
-  width: 100%;
-  padding: 12px 15px;
-  border: 2px solid #d0d7de;
-  border-radius: 8px;
-  font-size: 15px;
-  margin-bottom: 16px;
-  outline: none;
-}
-.login-box input[type="text"]:focus { border-color: #1e5a8a; }
-.login-box button {
-  width: 100%;
-  padding: 13px;
-  background: linear-gradient(135deg, #1e5a8a, #0f2b46);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-.login-box button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30,90,138,0.4); }
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-box">
+    <div class="logo-circle">CG</div>
+    <h1>CG TET</h1>
+    <p class="login-sub">कंप्यूटर आधारित परीक्षा (CBT) अभ्यास</p>
+    
+    <div class="photo-upload">
+      <div class="photo-preview" id="photoPreview">📷</div>
+      <label class="photo-label" for="photoInput">प्रोफ़ाइल फ़ोटो चुनें</label>
+      <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+    </div>
 
-/* ===== Exam Layout ===== */
-#examScreen { background: #f0f2f5; }
-.top-bar {
-  background: linear-gradient(90deg, #0f2b46, #1e5a8a);
-  color: #fff;
-  padding: 10px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-.top-left { display: flex; gap: 14px; align-items: center; }
-.top-photo {
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #fff;
-}
-.top-info { display: flex; flex-direction: column; line-height: 1.3; }
-.exam-title { font-weight: 700; font-size: 16px; }
-#studentDisplay { font-size: 12px; opacity: 0.9; }
-.top-right { display: flex; align-items: center; gap: 8px; }
-.timer-label { font-size: 12px; opacity: 0.85; }
-#timer {
-  background: #c0392b;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 16px;
-  font-family: monospace;
-  letter-spacing: 1px;
-}
-#timer.warning { background: #e67e22; }
-#timer.danger { background: #c0392b; animation: blink 1s infinite; }
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-.main-content {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-}
-.question-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  overflow-y: auto;
-}
-.question-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  font-weight: 700;
-  color: #0f2b46;
-  font-size: 15px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.question-area {
-  background: #fff;
-  padding: 26px;
-  border-radius: 12px;
-  border: 1px solid #d0d7de;
-  flex: 1;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-}
-.question-text {
-  font-size: 18px;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 22px;
-  line-height: 1.7;
-}
-.option {
-  display: flex;
-  align-items: center;
-  background: #f7f9fb;
-  padding: 14px 16px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  cursor: pointer;
-  border: 2px solid #e0e5ea;
-  transition: 0.15s;
-  font-size: 15px;
-}
-.option:hover { background: #e8f0fe; border-color: #1e5a8a; }
-.option.selected { background: #dbeafe; border-color: #1e5a8a; }
-.option input { margin-right: 12px; accent-color: #1e5a8a; transform: scale(1.15); cursor: pointer; }
+    <input type="text" id="studentName" placeholder="अपना पूरा नाम लिखें...">
+    <button onclick="startExam()">🚀 परीक्षा शुरू करें</button>
+  </div>
+</div>
 
-/* Review Mode Styles */
-.option.correct-answer {
-  background: #d4edda !important;
-  border-color: #28a745 !important;
-  color: #155724;
-  font-weight: 600;
-}
-.option.correct-answer::after {
-  content: ' ✅ सही उत्तर';
-  margin-left: auto;
-  color: #28a745;
-  font-weight: 700;
-  font-size: 13px;
-}
-.option.wrong-answer {
-  background: #f8d7da !important;
-  border-color: #dc3545 !important;
-  color: #721c24;
-  text-decoration: line-through;
-}
-.option.wrong-answer::after {
-  content: ' ❌ आपका उत्तर';
-  margin-left: auto;
-  color: #dc3545;
-  font-weight: 700;
-  font-size: 13px;
-}
-.option input { pointer-events: none; }
+<!-- ========== EXAM SCREEN ========== -->
+<div id="examScreen" class="screen">
+  <div class="top-bar">
+    <div class="top-left">
+      <img id="topPhoto" class="top-photo" src="" alt="">
+      <div class="top-info">
+        <span class="exam-title">CG TET पेपर 1</span>
+        <span id="studentDisplay">👤 छात्र</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="timer-label">शेष समय</span>
+      <div id="timer">150:00</div>
+    </div>
+  </div>
 
-/* ===== PALETTE PANEL - SCROLLABLE ===== */
-.palette-panel {
-  width: 320px;
-  background: #fff;
-  border-left: 1px solid #d0d7de;
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 62px - 60px); /* top-bar + bottom-bar height */
-}
-.palette-header {
-  padding: 15px 15px 10px;
-  border-bottom: 1px solid #d0d7de;
-  background: linear-gradient(135deg, #f8f9fb, #fff);
-  flex-shrink: 0;
-}
-.palette-title {
-  font-weight: 700;
-  color: #0f2b46;
-  font-size: 15px;
-  text-align: center;
-  margin-bottom: 8px;
-}
-.palette-stats {
-  display: flex;
-  justify-content: space-around;
-  font-size: 11px;
-  color: #555;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.palette-stats span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.palette-stats .stat-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.palette-stats .stat-dot.answered { background: #27ae60; }
-.palette-stats .stat-dot.not-answered { background: #e74c3c; }
-.palette-stats .stat-dot.marked { background: #f39c12; }
-.palette-stats .stat-dot.not-visited { background: #ecf0f1; border: 1px solid #bbb; }
+  <div class="main-content">
+    <div class="question-panel">
+      <div class="question-header">
+        <span id="questionNumber">प्रश्न 1</span>
+        <span id="questionStatus">⬜ उत्तर नहीं दिया</span>
+      </div>
+      <div class="question-area" id="questionArea"></div>
+    </div>
 
-/* 🆕 SCROLLABLE PALETTE GRID */
-.palette-scroll {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 12px;
-  scroll-behavior: smooth;
-}
-.palette-scroll::-webkit-scrollbar {
-  width: 8px;
-}
-.palette-scroll::-webkit-scrollbar-track {
-  background: #f0f2f5;
-  border-radius: 4px;
-}
-.palette-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #1e5a8a, #0f2b46);
-  border-radius: 4px;
-}
-.palette-scroll::-webkit-scrollbar-thumb:hover {
-  background: #0f2b46;
-}
+    <!-- 🆕 SCROLLABLE PALETTE -->
+    <div class="palette-panel">
+      <div class="palette-header">
+        <div class="palette-title">📋 प्रश्न पैलेट</div>
+        <div class="palette-stats" id="paletteStats">
+          <span><span class="stat-dot answered"></span> <span id="statAnswered">0</span></span>
+          <span><span class="stat-dot not-answered"></span> <span id="statNotAnswered">0</span></span>
+          <span><span class="stat-dot marked"></span> <span id="statMarked">0</span></span>
+          <span><span class="stat-dot not-visited"></span> <span id="statNotVisited">0</span></span>
+        </div>
+      </div>
+      
+      <!-- 🆕 Scrollable Container -->
+      <div class="palette-scroll" id="paletteScroll">
+        <div class="palette-grid" id="palette"></div>
+      </div>
+      
+      <div class="legend">
+        <div class="legend-title">रंग संकेत</div>
+        <div><span class="dot answered"></span> उत्तर दिया</div>
+        <div><span class="dot not-answered"></span> उत्तर नहीं दिया</div>
+        <div><span class="dot marked"></span> समीक्षा हेतु चिह्नित</div>
+        <div><span class="dot not-visited"></span> नहीं देखा</div>
+        <div class="review-legend" id="reviewLegend">
+          <div><span class="dot correct-dot"></span> सही उत्तर</div>
+          <div><span class="dot wrong-dot"></span> गलत उत्तर</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-.palette-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-}
+  <div class="bottom-bar" id="bottomBar">
+    <button class="btn-prev" onclick="prevQuestion()">‹ पिछला</button>
+    <button class="btn-clear" onclick="clearResponse()">उत्तर हटाएं</button>
+    <button class="btn-mark" onclick="markForReview()">समीक्षा हेतु चिह्नित</button>
+    <button class="btn-save" onclick="saveAndNext()">सहेजें और अगला ›</button>
+    <button class="btn-submit" onclick="submitExam()">समर्पित करें</button>
+  </div>
+</div>
 
-/* Circular Buttons - जैसा image में है */
-.palette-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid #bbb;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  color: #333;
-  margin: 0 auto;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-}
-.palette-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-.palette-btn.answered {
-  background: #27ae60;
-  color: #fff;
-  border-color: #27ae60;
-  box-shadow: 0 2px 8px rgba(39,174,96,0.3);
-}
-.palette-btn.not-answered {
-  background: #e74c3c;
-  color: #fff;
-  border-color: #e74c3c;
-  box-shadow: 0 2px 8px rgba(231,76,60,0.3);
-}
-.palette-btn.marked {
-  background: #f39c12;
-  color: #fff;
-  border-color: #f39c12;
-  box-shadow: 0 2px 8px rgba(243,156,18,0.3);
-}
-.palette-btn.not-visited {
-  background: #ecf0f1;
-  color: #666;
-  border-color: #bbb;
-}
-.palette-btn.current {
-  box-shadow: 0 0 0 3px #1e5a8a, 0 4px 12px rgba(30,90,138,0.3);
-  transform: scale(1.1);
-  font-weight: 800;
-}
+<!-- ========== RESULT SCREEN ========== -->
+<div id="resultScreen" class="screen">
+  <div class="result-box">
+    <h1>🎓 परीक्षा परिणाम</h1>
+    <div id="resultName" style="color:#666; margin-bottom:10px;"></div>
+    
+    <div class="score-display" id="scoreText">0/0</div>
+    
+    <div id="percentage">0%</div>
+    <div id="statusMsg"></div>
+    
+    <div class="subject-stats" id="subjectStats">
+      <h3>📊 विषय-वार प्रदर्शन</h3>
+    </div>
+    
+    <div>
+      <button onclick="showReview()">👁️ उत्तर देखें (Review)</button>
+      <button onclick="location.reload()">🔄 पुनः आरंभ करें</button>
+    </div>
+  </div>
+</div>
 
-/* Review Mode Palette Colors */
-.palette-btn.review-correct {
-  background: #28a745;
-  color: #fff;
-  border-color: #28a745;
-  box-shadow: 0 2px 8px rgba(40,167,69,0.3);
-}
-.palette-btn.review-wrong {
-  background: #dc3545;
-  color: #fff;
-  border-color: #dc3545;
-  box-shadow: 0 2px 8px rgba(220,53,69,0.3);
-}
-.palette-btn.review-skipped {
-  background: #6c757d;
-  color: #fff;
-  border-color: #6c757d;
-}
-
-/* Legend */
-.legend {
-  padding: 12px 15px;
-  border-top: 1px solid #d0d7de;
-  background: linear-gradient(135deg, #f8f9fb, #fff);
-  flex-shrink: 0;
-}
-.legend-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: #0f2b46;
-  margin-bottom: 8px;
-  text-align: center;
-}
-.legend { font-size: 12px; color: #555; }
-.legend div { display: flex; align-items: center; margin-bottom: 5px; }
-.dot {
-  width: 14px; height: 14px; border-radius: 50%;
-  display: inline-block; margin-right: 8px;
-}
-.dot.answered { background: #27ae60; }
-.dot.not-answered { background: #e74c3c; }
-.dot.marked { background: #f39c12; }
-.dot.not-visited { background: #ecf0f1; border: 1px solid #bbb; }
-.dot.correct-dot { background: #28a745; }
-.dot.wrong-dot { background: #dc3545; }
-
-.review-legend { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d0d7de; }
-.review-legend.active { display: block; }
-
-/* ===== Bottom Bar ===== */
-.bottom-bar {
-  background: #fff;
-  border-top: 1px solid #d0d7de;
-  padding: 12px 20px;
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-}
-.bottom-bar button {
-  padding: 10px 20px;
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  transition: 0.15s;
-}
-.bottom-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-prev { background: #95a5a6; color: #fff; }
-.btn-prev:hover:not(:disabled) { background: #7f8c8d; }
-.btn-clear { background: #e67e22; color: #fff; }
-.btn-clear:hover { background: #d35400; }
-.btn-mark { background: #f39c12; color: #fff; }
-.btn-mark:hover { background: #e67e22; }
-.btn-save { background: #27ae60; color: #fff; }
-.btn-save:hover { background: #1e8449; }
-.btn-submit { background: #c0392b; color: #fff; }
-.btn-submit:hover { background: #a93226; }
-
-/* ===== Result ===== */
-#resultScreen {
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #0f2b46, #1e5a8a);
-  padding: 20px;
-}
-.result-box {
-  background: #fff;
-  padding: 40px;
-  border-radius: 14px;
-  text-align: center;
-  width: 450px;
-  max-width: 95%;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-  max-height: 90vh;
-  overflow-y: auto;
-}
-.result-box h1 { color: #0f2b46; margin-bottom: 10px; }
-.score-display {
-  width: 150px; height: 150px; border-radius: 50%;
-  background: linear-gradient(135deg, #1e5a8a, #0f2b46);
-  color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 30px; font-weight: 800;
-  margin: 20px auto;
-  box-shadow: 0 8px 25px rgba(30,90,138,0.4);
-}
-#percentage { font-size: 20px; font-weight: 700; margin: 10px 0; color: #0f2b46; }
-#statusMsg { margin-bottom: 20px; font-size: 15px; }
-.result-box button {
-  padding: 12px 30px;
-  background: linear-gradient(135deg, #1e5a8a, #0f2b46);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 5px;
-}
-.result-box button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30,90,138,0.4); }
-
-/* Subject Stats */
-.subject-stats {
-  text-align: left;
-  margin: 20px 0;
-  padding: 15px;
-  background: #f7f9fb;
-  border-radius: 10px;
-  border: 1px solid #d0d7de;
-}
-.subject-stats h3 {
-  font-size: 15px;
-  color: #0f2b46;
-  margin-bottom: 12px;
-}
-.stat-item { margin-bottom: 12px; }
-.stat-item:last-child { margin-bottom: 0; }
-.stat-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 5px;
-  color: #333;
-}
-.stat-bar {
-  height: 10px;
-  background: #ecf0f1;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.stat-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #1e5a8a, #27ae60);
-  border-radius: 5px;
-  transition: width 1.5s ease;
-}
-
-/* Review Banner */
-.review-banner {
-  background: linear-gradient(90deg, #f39c12, #e67e22);
-  color: #fff;
-  padding: 10px 20px;
-  text-align: center;
-  font-weight: 700;
-  font-size: 14px;
-  display: none;
-}
-.review-banner.active { display: block; }
-
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-  .main-content { flex-direction: column; }
-  .palette-panel {
-    width: 100%;
-    border-left: none;
-    border-top: 1px solid #d0d7de;
-    height: 220px;
-  }
-  .palette-grid { grid-template-columns: repeat(10, 1fr); gap: 6px; }
-  .palette-btn { width: 36px; height: 36px; font-size: 11px; }
-  .bottom-bar { justify-content: center; }
-  .result-box { padding: 25px; }
-}
+<script src="script.js"></script>
+</body>
+</html>
