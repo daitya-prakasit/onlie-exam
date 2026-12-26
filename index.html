@@ -10,31 +10,45 @@
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="loginScreen" class="screen active login-bg">
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg-animation">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
   <div class="login-card">
-    <div class="logo-circle">CG</div>
+    <div class="logo-wrapper">
+      <div class="logo-circle">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="logo-ring"></div>
+    </div>
     <h1>CG TET CBT Pro</h1>
-    <p class="login-sub">कंप्यूटर आधारित परीक्षा (CBT) अभ्यास - पेपर 1</p>
+    <p class="login-sub">कंप्यूटर आधारित परीक्षा (CBT) • पेपर 1</p>
     
     <div class="photo-upload">
       <div class="photo-preview" id="photoPreview">
         <i class="fas fa-camera"></i>
       </div>
       <label class="photo-label" for="photoInput">
-        <i class="fas fa-upload"></i> प्रोफ़ाइल फ़ोटो चुनें
+        <i class="fas fa-cloud-upload-alt"></i> प्रोफ़ाइल फ़ोटो अपलोड करें
       </label>
       <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
     </div>
 
-    <input type="text" id="studentName" placeholder="अपना पूरा नाम लिखें...">
+    <div class="input-group">
+      <i class="fas fa-user"></i>
+      <input type="text" id="studentName" placeholder="अपना पूरा नाम लिखें...">
+    </div>
     <button class="btn-start" onclick="startExam()">
-      <i class="fas fa-play"></i> परीक्षा शुरू करें
+      <i class="fas fa-play-circle"></i> परीक्षा शुरू करें
     </button>
+    <p class="login-footer">📚 250+ कठिन प्रश्न • ⏱️ 150 मिनट • 🎯 Instant Result</p>
   </div>
 </div>
 
-<!-- EXAM SCREEN -->
+<!-- ========== EXAM SCREEN ========== -->
 <div id="examScreen" class="screen">
   <div class="exam-layout">
     <!-- Top Bar -->
@@ -42,8 +56,14 @@
       <div class="top-left">
         <img id="topPhoto" class="top-photo" src="" alt="">
         <div class="top-info">
-          <span class="exam-title">CG TET पेपर 1</span>
+          <span class="exam-title"><i class="fas fa-file-alt"></i> CG TET पेपर 1</span>
           <span id="studentDisplay">👤 छात्र</span>
+        </div>
+      </div>
+      <div class="top-center">
+        <div class="exam-badge">
+          <i class="fas fa-shield-alt"></i>
+          <span>सुरक्षित परीक्षा मोड</span>
         </div>
       </div>
       <div class="top-right">
@@ -52,63 +72,111 @@
             <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
             <circle class="timer-progress" cx="50" cy="50" r="45"></circle>
           </svg>
-          <div class="timer-text" id="timerText">150:00</div>
+          <div class="timer-text" id="timerText">
+            <i class="fas fa-clock"></i>
+            <span id="timerValue">150:00</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Question Area -->
-    <div class="question-area">
-      <div class="question-card">
-        <div class="question-header">
-          <span id="questionNumber">प्रश्न 1 / 250</span>
-          <span id="questionStatus" class="status-badge">⬜ उत्तर नहीं दिया</span>
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Question Area -->
+      <div class="question-area">
+        <div class="question-card">
+          <div class="question-header">
+            <div class="q-number">
+              <i class="fas fa-question-circle"></i>
+              <span id="questionNumber">प्रश्न 1 / 250</span>
+            </div>
+            <span id="questionStatus" class="status-badge">
+              <i class="fas fa-circle"></i> उत्तर नहीं दिया
+            </span>
+          </div>
+          <div class="question-text" id="questionText">प्रश्न यहाँ लोड होगा...</div>
+          <div class="options-container" id="optionsContainer"></div>
         </div>
-        <div class="question-text" id="questionText">प्रश्न यहाँ लोड होगा...</div>
-        <div class="options-container" id="optionsContainer"></div>
       </div>
-    </div>
 
-    <!-- Palette Area -->
-    <div class="palette-area">
-      <h3 class="palette-title">प्रश्न पैलेट</h3>
-      <div class="palette-grid" id="palette"></div>
-      <div class="legend">
-        <div><span class="dot answered"></span> उत्तर दिया</div>
-        <div><span class="dot not-answered"></span> उत्तर नहीं दिया</div>
-        <div><span class="dot marked"></span> समीक्षा हेतु चिह्नित</div>
-        <div><span class="dot not-visited"></span> नहीं देखा</div>
+      <!-- Palette Area -->
+      <div class="palette-area">
+        <div class="palette-header">
+          <h3 class="palette-title"><i class="fas fa-th"></i> प्रश्न पैलेट</h3>
+          <div class="palette-stats" id="paletteStats">
+            <span>0/250</span>
+          </div>
+        </div>
+        <div class="palette-grid" id="palette"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="dot answered"></span> उत्तर दिया</div>
+          <div class="legend-item"><span class="dot not-answered"></span> नहीं दिया</div>
+          <div class="legend-item"><span class="dot marked"></span> समीक्षा हेतु</div>
+          <div class="legend-item"><span class="dot not-visited"></span> नहीं देखा</div>
+        </div>
       </div>
     </div>
 
     <!-- Bottom Bar -->
     <div class="bottom-bar">
-      <button class="btn btn-secondary" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> पिछला</button>
+      <button class="btn btn-secondary" onclick="prevQuestion()">
+        <i class="fas fa-arrow-left"></i> पिछला
+      </button>
       <div class="bottom-actions">
-        <button class="btn btn-warning" onclick="clearResponse()"><i class="fas fa-eraser"></i> हटाएं</button>
-        <button class="btn btn-secondary" onclick="markForReview()"><i class="fas fa-bookmark"></i> मार्क</button>
-        <button class="btn btn-primary" onclick="saveAndNext()">सहेजें और अगला <i class="fas fa-arrow-right"></i></button>
+        <button class="btn btn-warning" onclick="clearResponse()">
+          <i class="fas fa-eraser"></i> हटाएं
+        </button>
+        <button class="btn btn-mark" onclick="markForReview()">
+          <i class="fas fa-bookmark"></i> मार्क फॉर रिव्यू
+        </button>
+        <button class="btn btn-primary" onclick="saveAndNext()">
+          सहेजें और अगला <i class="fas fa-arrow-right"></i>
+        </button>
       </div>
-      <button class="btn btn-danger" onclick="submitExam()"><i class="fas fa-check-circle"></i> समर्पित करें</button>
+      <button class="btn btn-danger" onclick="submitExam()">
+        <i class="fas fa-check-circle"></i> समर्पित करें
+      </button>
     </div>
   </div>
 </div>
 
-<!-- RESULT SCREEN -->
-<div id="resultScreen" class="screen result-bg">
+<!-- ========== RESULT SCREEN ========== -->
+<div id="resultScreen" class="screen">
+  <div class="result-bg-animation">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
   <div class="result-container">
-    <h1 id="resultTitle">परीक्षा परिणाम</h1>
-    <div class="score-circle" id="scoreCircle">
-      <div class="score-text" id="scoreText">0/0</div>
+    <div class="result-header">
+      <div class="result-icon">
+        <i class="fas fa-trophy"></i>
+      </div>
+      <h1 id="resultTitle">परीक्षा परिणाम</h1>
+      <p class="result-subtitle" id="resultSubtitle">आपकी प्रदर्शन रिपोर्ट</p>
     </div>
-    <div id="percentage" class="percent-text">0%</div>
-    <div id="statusMsg" class="status-msg"></div>
+    
+    <div class="score-section">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-inner">
+          <div class="score-text" id="scoreText">0/0</div>
+          <div class="score-label">अंक प्राप्त</div>
+        </div>
+      </div>
+      <div class="percent-box">
+        <div id="percentage" class="percent-text">0%</div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+    </div>
     
     <div class="subject-stats" id="subjectStats"></div>
     
     <div class="result-actions">
-      <button class="btn btn-primary" onclick="showReview()"><i class="fas fa-eye"></i> उत्तर देखें (Review)</button>
-      <button class="btn btn-secondary" onclick="location.reload()"><i class="fas fa-redo"></i> पुनः आरंभ करें</button>
+      <button class="btn btn-primary btn-lg" onclick="showReview()">
+        <i class="fas fa-eye"></i> उत्तर देखें (Review)
+      </button>
+      <button class="btn btn-secondary btn-lg" onclick="location.reload()">
+        <i class="fas fa-redo"></i> पुनः आरंभ करें
+      </button>
     </div>
   </div>
 </div>
